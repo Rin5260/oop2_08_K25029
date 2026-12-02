@@ -19,6 +19,40 @@ def janken():
 @app.route('/uranai')
 def uranai():
     return render_template('uranai_form.html')
+# 占いアプリの結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name")
+    if not name:
+        name = "名無しさん"
+
+    num1_str = request.form.get("num1", "")
+    num2_str = request.form.get("num2", "")
+
+    # 入力不備（未入力や数字以外）の判定
+    try:
+        num1 = int(num1_str)
+        num2 = int(num2_str)
+    except ValueError:
+        result_message = "数値を正しく入力してください。"
+        return render_template('uranai_play.html',
+                               name=name,
+                               result_message=result_message)
+
+    # 占い計算ロジック（例：2つの数値を足して4で割った余りで運勢を決定）
+    score = (num1 + num2) % 4
+    if score == 0:
+        result_message = "大吉！最高の一日になりそうです！"
+    elif score == 1:
+        result_message = "中吉！良いことがありそうです。"
+    elif score == 2:
+        result_message = "小吉！いつも通り過ごせます。"
+    else:
+        result_message = "凶…忘れ物に注意しましょう。"
+
+    return render_template('uranai_play.html',
+                           name=name,
+                           result_message=result_message)
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
