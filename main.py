@@ -33,6 +33,26 @@ def janken_play():
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
+# 接待モードのチェック状態を取得
+    is_settai = bool(request.form.get("is_settai"))
+
+    # 接待モードがONのときの処理
+    if is_settai:
+        # 手が未選択の場合はグーとして扱う
+        if hand is None:
+            hand = "rock"
+        
+        # プレイヤーの手に対してCPUが必ず負ける手を設定する
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+
+    # 勝敗フラグの初期値（勝利時のみTrue）
+    is_win = False
+
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
@@ -40,16 +60,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -60,7 +83,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 
 if __name__ == '__main__':
