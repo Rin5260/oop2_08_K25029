@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ</title>
+</head>
+<body>
+  <main>
+    <h1>占いアプリ</h1>
+    <form action="/uranai/play" method="POST">
+      <p>
+        <label for="your_name">名前: </label>
+        <input type="text" id="your_name" name="name">
+      </p>
+      <p>
+        <label for="num1">数値1: </label>
+        <input type="text" id="num1" name="num1">
+      </p>
+      <p>
+        <label for="num2">数値2: </label>
+        <input type="text" id="num2" name="num2">
+      </p>
+      <button type="submit">占う</button>
+    </form>
+  </main>
+</body>
+</html>
