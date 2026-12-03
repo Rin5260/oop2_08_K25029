@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>占いアプリ</title>
+  <title>おみくじ占い</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
   <main>
-    <h1>占いアプリ</h1>
+    <h1>おみくじ占い</h1>
+    <img src="{{ url_for('static', filename='syougatsu2_omijikuji2.png') }}" alt="おみくじの箱" width="140">
+    <p>名前と生年月日を入れておみくじを引こう！</p>
     <form action="/uranai/play" method="POST">
       <p>
         <label for="your_name">名前: </label>
-        <input type="text" id="your_name" name="name">
+        <input type="text" id="your_name" name="name" placeholder="例：愛工 太郎">
       </p>
       <p>
-        <label for="num1">数値1: </label>
-        <input type="text" id="num1" name="num1">
+        <label for="birthday">生年月日: </label>
+        <input type="date" id="birthday" name="birthday">
       </p>
-      <p>
-        <label for="num2">数値2: </label>
-        <input type="text" id="num2" name="num2">
-      </p>
-      <button type="submit">占う</button>
+      <button type="submit">おみくじを引く</button>
     </form>
   </main>
 </body>
