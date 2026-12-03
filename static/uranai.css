@@ -1,0 +1,58 @@
+body {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  text-align: center;
+  background-color: #fdf6ec;
+  color: #332211;
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 30px 25px;
+  background-color: #ffffff;
+  border: 3px solid #c93a40;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  color: #c93a40;
+  border-bottom: 2px dashed #e6b422;
+  padding-bottom: 10px;
+}
+
+h2 {
+  font-size: 28px;
+  color: #c93a40;
+  margin: 15px 0 10px;
+}
+
+.omikuji-box {
+  margin: 15px 0;
+}
+
+input[type="text"],
+input[type="date"] {
+  padding: 6px 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #c93a40;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #a82b30;
+}

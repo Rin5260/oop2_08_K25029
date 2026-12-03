@@ -15,6 +15,56 @@ def janken():
     # じゃんけんの入力画面のテンプレートを呼び出し
     return render_template('janken_form.html')
 
+# 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+# 占いアプリの結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday = request.form.get("birthday", "").strip()
+
+    # 入力不備の判定（名前または生年月日が未入力の場合）
+    if not name or not birthday:
+        return render_template('uranai_play.html',
+                               name=name if name else "名無し",
+                               omikuji_img=None,
+                               result_message="おみくじは引けませんでした",
+                               advice="名前と生年月日を両方入力してください。")
+
+    # 名前の文字コード合計と生年月日の数字を合算
+    name_score = sum(ord(c) for c in name)
+    birth_score = int(birthday.replace("-", ""))
+    score = (name_score + birth_score) % 5
+
+    # 5段階（大吉・中吉・吉・凶・大凶）の判定
+    if score == 0:
+        result_message = "大吉"
+        omikuji_img = "omikuji_daikichi.png"
+        advice = "最高の一日！新しいことに挑戦すると大成功します。"
+    elif score == 1:
+        result_message = "中吉"
+        omikuji_img = "omikuji_chuukichi.png"
+        advice = "運気上昇中！周りの人との会話にラッキーがあります。"
+    elif score == 2:
+        result_message = "吉"
+        omikuji_img = "omikuji_kichi.png"
+        advice = "穏やかで安定した一日。コツコツ進めると吉です。"
+    elif score == 3:
+        result_message = "凶"
+        omikuji_img = "omikuji_kyou.png"
+        advice = "少し慎重に行動しよう。忘れ物やケアレスミスに注意！"
+    else:
+        result_message = "大凶"
+        omikuji_img = "omikuji_daikyou.png"
+        advice = "あとは上がるだけ！甘いものを食べてリフレッシュしよう。"
+
+    return render_template('uranai_play.html',
+                           name=name,
+                           omikuji_img=omikuji_img,
+                           result_message=result_message,
+                           advice=advice)
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
